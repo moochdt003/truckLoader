@@ -1,11 +1,11 @@
 <?php 
-error_reporting(E_ALL ^ E_NOTICE);
+// Initialize session and user authentication
 session_start();
-$user_id = $_SESSION['id'];
-$user = $_SESSION['email'];
-require("./scripts/connect.php");
-include_once("./lib/truck_header.php");
-include_once("scripts/functions.inc");
+require_once("scripts/functions.inc");
+
+// Initialize user object
+$user = new User;
+$user_id = isset($_SESSION['id']) ? $_SESSION['id'] : null;
 ?>
                 <!-- Page Heading -->
                 <div class="row">
@@ -31,7 +31,7 @@ include_once("scripts/functions.inc");
                            <?php
 
                            if($user && $user_id){
-                                echo "You are already logged in as <b>$user->name</b>";
+                                echo "You are already logged in as <b>" . htmlspecialchars($user->name) . "</b>";
 
                            }else{
                                                  
@@ -55,48 +55,13 @@ include_once("scripts/functions.inc");
 
                                         if($user){
                                             if ($password) {
-                                                $password = md5(md5("truck".$password."loader"));
-                                                //make sure login in info is correct
-                                                $query = mysqli_query($conn, "SELECT * FROM user WHERE email='$user'");
-                                                $numrows = mysqli_num_rows($query);
-                                                if($numrows==1){
-                                                    $row=mysqli_fetch_assoc($query);
-                                                    $dbid = $row['id'];
-                                                    $dbuser = $row['email'];
-                                                    $dbpass = $row['password'];
-                                                    $dbactive = $row['isActive'];
-
-                                                    if($password == $dbpass){
-                                                      if($dbactive == 1){
-                                                        //Set session info
-                                                          $_SESSION['id'] = $dbid;
-                                                          $_SESSION['email'] = $dbuser;
-                                                          $query = mysqli_query($conn, "SELECT * FROM user WHERE email='$user'");
-                                                          $row=mysqli_fetch_assoc($query);
-                                                          $name=$row['name'];
-                                                          $company=$row['company'];
-                                                          $phone=$row['phone'];
-                                                          $description=$row['description'];
-
-                                                          $user = new User();
-                                                          $user->authenticate($_POST['email'],$password);
-                                                          echo "You have been logged in as <b>$user->name</b>. <a href='dashboard.php'>Click here</a> to go to the Dashboard.";
-                                                         
-                                                         
-                                                      }else{
-
-                                                        echo "You must activate your account to login. $form";
-                                                      }
-
-                                                    }else{
-                                                      echo "You did not enter the correct information. $form";
-                                                    }
-
-                                                }else{
-
-                                                    echo "Your email entered was not found. $form";
+                                                // Use secure authentication through User class
+                                                $userObj = new User();
+                                                if($userObj->authenticate($_POST['email'], $password)){
+                                                    echo "You have been logged in as <b>" . htmlspecialchars($userObj->name) . "</b>. <a href='dashboard.php'>Click here</a> to go to the Dashboard.";
+                                                } else {
+                                                    echo "Invalid email or password. $form";
                                                 }
-                                                 mysqli_close($conn);
                                             }else{
 
                                               echo  "You must enter your password. $form";

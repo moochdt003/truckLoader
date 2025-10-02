@@ -1,12 +1,11 @@
 <?php 
-error_reporting(E_ALL ^ E_NOTICE);
+// Initialize session and user authentication
 session_start();
-$user_id = $_SESSION['id'];
-$user = $_SESSION['email'];
-require("./scripts/connect.php");
-include_once("./lib/truck_header.php");
 require_once("./scripts/functions.inc");
+
+// Initialize user object
 $user = new User;
+$user_id = isset($_SESSION['id']) ? $_SESSION['id'] : null;
 ?>
 
                 <!-- Page Heading -->
@@ -32,7 +31,7 @@ $user = new User;
                              <?php
                                                           
 
-                                $advert = new truck;
+                                $advert = new Truck;
                                 $adverts = $advert->fetch_all();        
                                               ?>
                                     <div class="table-responsive">
@@ -51,13 +50,12 @@ $user = new User;
                                             <tbody>
                                        <?php foreach($adverts as $advert){ ?> 
                                                 <tr>
-                                                    <td><img src="images/trucks/<?php echo $advert['image']; ?>" width="40px" height="auto"></td>
-                                                    <td><a href="./truckdetails.php?idtruck=<?php echo $advert['idtruck'] ?>"><?php echo $advert['title'] ?></a></td>
-                                                    <td><?php echo $advert['trailer']; ?></td>
-                                                    <!--td><?php echo $advert['description']; ?></td-->
-                                                    <td><?php echo $advert['location']; ?></td>
-                                                    <td><?php echo $advert['date']; ?></td>
-                                                      <td><a href="./truckdetails.php?idtruck=<?php echo $advert['idtruck'] ?>">View details</a></td>
+                                                    <td><img src="images/trucks/<?php echo htmlspecialchars($advert['image']); ?>" width="40px" height="auto" alt="Truck image" loading="lazy"></td>
+                                                    <td><a href="./truckdetails.php?idtruck=<?php echo htmlspecialchars($advert['idtruck']) ?>"><?php echo htmlspecialchars($advert['title']) ?></a></td>
+                                                    <td><?php echo htmlspecialchars($advert['trailer']); ?></td>
+                                                    <td><?php echo htmlspecialchars($advert['location']); ?></td>
+                                                    <td><?php echo htmlspecialchars($advert['date']); ?></td>
+                                                    <td><a href="./truckdetails.php?idtruck=<?php echo htmlspecialchars($advert['idtruck']) ?>" class="btn btn-sm btn-primary">View details</a></td>
                                                  </tr>
                                      <?php } ?>   
                                             </tbody>

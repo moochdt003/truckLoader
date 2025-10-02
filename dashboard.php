@@ -1,12 +1,11 @@
 <?php 
-//error_reporting(E_ALL ^ E_NOTICE);
+// Initialize session and user authentication
 session_start();
-//$user_id = $_SESSION['id'];
-//$user = $_SESSION['email'];
-require("./scripts/connect.php");
-include_once("./lib/truck_header.php");
 require_once("scripts/functions.inc");
+
+// Initialize user object
 $user = new User;
+$user_id = isset($_SESSION['id']) ? $_SESSION['id'] : null;
 ?>
               
 
@@ -43,7 +42,7 @@ $user = new User;
                     <div class="col-lg-12">
                         <div class="alert alert-info alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <i class="fa fa-info-circle"></i>Welcome to your Dashboard: <small><?php echo "<b>$user->name</b>"?></small>
+                            <i class="fa fa-info-circle"></i>Welcome to your Dashboard: <small><?php echo "<b>" . htmlspecialchars($user->name) . "</b>"?></small>
                         </div>
                     </div>
                 </div>
@@ -149,9 +148,9 @@ $user = new User;
                                         <tbody>
                                             <?php foreach($post as $myPostTest){ ?>
                                             <tr>
-                                                <td><?php echo $myPostTest['id']; ?></td>
-                                                <td><?php echo $myPostTest['title']; ?></td>
-                                                <td><?php echo $myPostTest['date']; ?></td>
+                                                <td><?php echo htmlspecialchars($myPostTest['id']); ?></td>
+                                                <td><?php echo htmlspecialchars($myPostTest['title']); ?></td>
+                                                <td><?php echo htmlspecialchars($myPostTest['date']); ?></td>
                                                 
                                             </tr>
                                             <?php } ?>

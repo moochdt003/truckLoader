@@ -1,12 +1,11 @@
 <?php 
-error_reporting(E_ALL ^ E_NOTICE);
+// Initialize session and user authentication
 session_start();
-$user_id = $_SESSION['id'];
-$user = $_SESSION['email'];
-require("./scripts/connect.php");
-include_once("./lib/truck_header.php");
 require_once("./scripts/functions.inc");
+
+// Initialize user object
 $user = new User;
+$user_id = isset($_SESSION['id']) ? $_SESSION['id'] : null;
 ?>
 
                 <!-- Page Heading -->
@@ -50,12 +49,12 @@ $user = new User;
                                             <tbody>
                                                  <?php foreach($adverts as $advert){ ?> 
                                                 <tr>
-                                                    <td><a href="./loadDetails.php?idload=<?php echo $advert['idload'] ?>"><?php echo $advert['title']; ?></a></td>
-                                                    <td><?php echo $advert['category']; ?></td>
-                                                    <td><?php echo $advert['collection']; ?></td>
-                                                    <td><?php echo $advert['destination']; ?></td>
-                                                    <td><?php echo $advert['date']; ?></td>
-                                                     <td><a href="./loadDetails.php?idload=<?php echo $advert['idload'] ?>">View details</a></td>
+                                                    <td><a href="./loadDetails.php?idload=<?php echo htmlspecialchars($advert['idload']) ?>"><?php echo htmlspecialchars($advert['title']); ?></a></td>
+                                                    <td><?php echo htmlspecialchars($advert['category']); ?></td>
+                                                    <td><?php echo htmlspecialchars($advert['collection']); ?></td>
+                                                    <td><?php echo htmlspecialchars($advert['destination']); ?></td>
+                                                    <td><?php echo htmlspecialchars($advert['date']); ?></td>
+                                                    <td><a href="./loadDetails.php?idload=<?php echo htmlspecialchars($advert['idload']) ?>" class="btn btn-sm btn-primary">View details</a></td>
                                            
                                                 </tr>
                                                 <?php } ?>

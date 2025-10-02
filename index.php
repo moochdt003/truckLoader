@@ -1,12 +1,11 @@
 <?php 
-error_reporting(E_ALL ^ E_NOTICE);
+// Initialize session and user authentication
 session_start();
-$user_id = $_SESSION['id'];
-$user = $_SESSION['email'];
-require("./scripts/connect.php");
-include_once("./lib/truck_header.php");
 require_once("./scripts/functions.inc");
+
+// Initialize user object
 $user = new User;
+$user_id = isset($_SESSION['id']) ? $_SESSION['id'] : null;
 ?>
               
 <!DOCTYPE html>
@@ -17,10 +16,11 @@ $user = new User;
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="description" content="Truck Loader - Connect shippers with truckers. Find loads, trucks, and trailers for your transportation needs.">
+    <meta name="author" content="Truck Loader Team">
+    <meta name="keywords" content="trucking, loads, trailers, transportation, logistics">
 
-    <title>SB Admin - Bootstrap Admin Template</title>
+    <title>Truck Loader - Find Loads, Trucks & Trailers</title>
 
     <!-- Bootstrap Core CSS -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
@@ -29,8 +29,7 @@ $user = new User;
     <link href="css/sb-admin.css" rel="stylesheet">
     <link href="css/truck_custom.css" rel="stylesheet">
 
-    <!-- Morris Charts CSS -->
-        <!-- Custom Fonts -->
+    <!-- Custom Fonts -->
     <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
 
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -130,11 +129,10 @@ $random = rand(1,3);
                     </ul-->
                 </li>
                 <li class="dropdown">
-                    <a href="./login.php" ><i class="fa fa-lock"></i>Login</a>
-                    
+                    <a href="./login.php"><i class="fa fa-lock"></i> Login</a>
                 </li>
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i>&nbsp;<?php echo "{$user->name}";?><b class="caret"></b></a>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i>&nbsp;<?php echo htmlspecialchars($user->name);?><b class="caret"></b></a>
                     <ul class="dropdown-menu">
                         <li>
                             <a href="profile.php"><i class="fa fa-fw fa-user"></i> Profile</a>

@@ -23,24 +23,35 @@ class User {
 		}
 	} //end __construct
 
-public function authenticate($user,$pass) {
-			$mysqli = new mysqli(DBHOST,DBUSER,DBPASS,DB);
-		$safeUser = $mysqli->real_escape_string($user);
-		$incomingPassword = $mysqli->real_escape_string($pass);
-		$query = "SELECT * from user WHERE email = '{$safeUser}'";
+	public function authenticate($user,$pass) {
+		$mysqli = new mysqli(DBHOST,DBUSER,DBPASS,DB);
 		
-		if (!$result = $mysqli->query($query)) {
+		// Use prepared statements to prevent SQL injection
+		$stmt = $mysqli->prepare("SELECT * FROM user WHERE email = ?");
+		$stmt->bind_param("s", $user);
+		$stmt->execute();
+		$result = $stmt->get_result();
+		
+		if (!$result || $result->num_rows === 0) {
 			error_log("Cannot retrieve account for {$user}");
+			$stmt->close();
+			$mysqli->close();
 			return false;
 		}
-		// Will be only one row, so no while() loop needed
+		
 		$row = $result->fetch_assoc();
 		$dbPassword = $row['password'];
 		
-		if ($incomingPassword !=$dbPassword) {
+		// Use password_verify for secure password comparison
+		if (!password_verify($pass, $dbPassword)) {
 			error_log("Passwords for {$user} don't match");
+			$stmt->close();
+			$mysqli->close();
 			return false;
-			}
+		}
+		
+		$stmt->close();
+		$mysqli->close();
 
 		$this->id = $row['id'];
 		$this->email = $row['email'];

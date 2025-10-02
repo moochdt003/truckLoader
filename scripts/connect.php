@@ -1,15 +1,15 @@
 <?php
+// Database connection with error handling and security
+$conn = mysqli_connect("localhost", "root", "", "truckloader");
 
-	$conn = mysqli_connect("localhost","root","");
-	mysqli_select_db($conn,"truckloader");
+/* check connection */
+if (mysqli_connect_errno()) {
+    error_log("Database connection failed: " . mysqli_connect_error());
+    die("Database connection failed. Please try again later.");
+}
 
-	/* check connection */
-	if (mysqli_connect_errno()) {
-	    printf("Connect failed: %s\n", mysqli_connect_error());
-	    exit();
-
-	}
-
+// Set charset to prevent character encoding issues
+mysqli_set_charset($conn, "utf8");
 ?>
 
 

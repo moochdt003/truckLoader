@@ -1,1 +1,77 @@
-.form_specialgroup{float:left;width:50%;padding:2%}.submit_buttons{padding-top:5%;clear:both}@media (min-width:768px){.side-nav{height:100%}}a{cursor:pointer}.loadDetails tr td:nth-child(1){font-weight:700}.collapse{max-height:400px}._bg{background-position:50% 0;background-size:cover;position:absolute;top:0;bottom:0;height:auto;left:0;right:0}
+/* Truck Loader Custom Styles */
+
+/* Form styling */
+.form_specialgroup {
+    float: left;
+    width: 50%;
+    padding: 2%;
+}
+
+.submit_buttons {
+    padding-top: 5%;
+    clear: both;
+}
+
+/* Navigation */
+@media (min-width: 768px) {
+    .side-nav {
+        height: 100%;
+    }
+}
+
+/* General styling */
+a {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Table styling */
+.loadDetails tr td:nth-child(1) {
+    font-weight: 700;
+}
+
+/* Collapse animation */
+.collapse {
+    max-height: 400px;
+    transition: max-height 0.3s ease;
+}
+
+/* Background styling */
+._bg {
+    background-position: 50% 0;
+    background-size: cover;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    height: auto;
+    left: 0;
+    right: 0;
+}
+
+/* Performance optimizations */
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .form_specialgroup {
+        width: 100%;
+        float: none;
+    }
+    
+    .table-responsive {
+        font-size: 0.9em;
+    }
+}
